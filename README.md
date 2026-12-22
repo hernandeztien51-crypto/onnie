@@ -71,8 +71,26 @@ In the chat: `/model`, `/new`, `/undo`, `/diff`, `/effort`, `/careful`, `/auto`,
 
 ## Measured
 
-**No valid comparison with Claude Code yet.** A first run on 40 public benchmark tasks was thrown out: Claude Code has a shell, and it
-found and read the hidden tests on the disk. The benchmark now runs each agent sealed off from them, and a new run on tasks not used before is next.
+Claude Haiku 5.5 on 52 [Aider polyglot](https://github.com/Aider-AI/polyglot-benchmark) exercises (Python, JavaScript, Go) that were not used
+while building Onnie. Run once, 22 December 2026. Both used the same Claude login.
+
+| | Claude Code | Onnie 0.2 + Claude Code |
+|---|---|---|
+| Solved on the first try | 26 / 52 | 28 / 52 |
+| Solved after seeing the test output once | 47 / 52 | 47 / 52 |
+| Average time per task | 31.5s | 19.9s (**-37%**) |
+| Input tokens per task | 168k | 5.4k (**-97%**) |
+| Input tokens not served from cache | 17.0k | 4.4k (-74%) |
+| Output tokens per task | 6.7k | 4.4k (-34%) |
+
+Read this with care:
+
+- **The scores are a tie.** Two more on the first try is well within chance. The gains are speed and tokens.
+- These are small, one-file exercises, which suit answering in one reply. Large projects have not been measured.
+- One model, one run. Claude Code ran without plugins, MCP servers, web search or user settings, to keep its token count fair.
+- Both were sealed off from the hidden tests. An earlier run was thrown out because Claude Code had found and read them on the disk.
+
+Every result: `bench/results-2026-12-22.json`. To repeat it, see the top of `bench/polyglot.mjs`.
 
 ## How it saves time and tokens
 
