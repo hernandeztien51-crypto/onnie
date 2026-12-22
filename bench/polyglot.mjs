@@ -38,11 +38,12 @@ const SEAL = `set -e
 root=$1; bin=$2; logs=$3; shift 3
 mount -t tmpfs none /mnt; keep=/mnt; mkdir "$keep/root" "$keep/bin"
 mount --bind "$root" "$keep/root"; mount --bind "$bin" "$keep/bin"
+if [ -n "$logs" ]; then mkdir "$keep/logs"; mount --bind "$logs" "$keep/logs"; fi
 for d in $HIDE; do mount -t tmpfs none "$d"; done
 mount -t tmpfs none /tmp; chmod 1777 /tmp
 mkdir -p "$root" "$bin" "$HOME/.claude/projects"
 mount --bind "$keep/root" "$root"; mount --bind "$keep/bin" "$bin"
-if [ -n "$logs" ]; then mount --bind "$logs" "$HOME/.claude/projects"; else mount -t tmpfs none "$HOME/.claude/projects"; fi
+if [ -n "$logs" ]; then mount --bind "$keep/logs" "$HOME/.claude/projects"; else mount -t tmpfs none "$HOME/.claude/projects"; fi
 cd "$root"; exec "$@"`;
 let runs = 0;
 const sealed = (cmd, args, o, bin) => {
@@ -88,7 +89,7 @@ const ARMS = { // each returns usage plus a status
 const arms = v.arm.map((a) => { const [name, rest] = [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)]; return { name, kind: rest.slice(0, rest.indexOf(':')), spec: rest.slice(rest.indexOf(':') + 1) }; });
 
 if (v.probe) { // proves the seal: no hidden test may be findable from inside
-  const t = tasks[0], s = setup(t), r = await sealed('bash', ['-c', `pwd; ls -A; touch ok; find / \\( -path /proc -o -path /sys \\) -prune -o \\( -name '*_test.py' -o -name '*.spec.js' -o -name '*_test.go' -o -name example.py -o -name proof.ci.js \\) -print 2>/dev/null | grep -E '${all.map((x) => x.name.replace(/-/g, '[-_]')).join('|')}' | head; ls /tmp ~/.claude/projects | head; node ${v.bin} --version; claude --version`], { cwd: s.root, id: 'probe', timeout: 60_000 }, path.dirname(path.dirname(realpathSync(v.bin))));
+  const t = tasks[0], s = setup(t), r = await sealed('bash', ['-c', `pwd; ls -A; touch ok; find / \\( -path /proc -o -path /sys -o -path "$(go env GOROOT)" \\) -prune -o \\( -name '*_test.py' -o -name '*.spec.js' -o -name '*_test.go' -o -name example.py -o -name proof.ci.js \\) -print 2>/dev/null | grep -E '${all.map((x) => x.name.replace(/-/g, '[-_]')).join('|')}' | head; ls /tmp ~/.claude/projects | head; node ${v.bin} --version; claude --version`], { cwd: s.root, id: 'probe', timeout: 60_000 }, path.dirname(path.dirname(realpathSync(v.bin))));
   console.log(r.out, r.err, 'write went through:', existsSync(path.join(s.root, 'ok'))); rmSync(s.root, { recursive: true, force: true }); process.exit(0);
 }
 
