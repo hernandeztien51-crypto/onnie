@@ -1,0 +1,4 @@
+{
+  "prompt": "Customers report that invoice totals are sometimes a cent off, and that orders with a discount code are taxed on the full price. Tax must be charged on the discounted amount, and money must be rounded half up to whole cents once per line, never in floating dollars. Fix it.",
+  "verify": "node --test hidden.test.js"
+}

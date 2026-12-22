@@ -1,0 +1,4 @@
+{
+  "prompt": "Extend the router in `src/router.js`: support `:param` segments (URI-decoded) and a trailing `*` wildcard (captured as `params.rest`, without a leading slash). Static segments beat params, params beat wildcards, segment by segment and regardless of registration order. If the path exists but not for that method, `handle` must return 405 with an `allow` header listing the methods sorted and comma-separated; unknown paths return 404. A malformed escape such as `%zz` returns 400. HEAD falls back to GET with an empty body. Trailing slashes and query strings are ignored when matching.",
+  "verify": "node --test hidden.test.js"
+}

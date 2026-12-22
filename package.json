@@ -1,0 +1,12 @@
+{
+  "name": "onnie",
+  "version": "0.2.0",
+  "description": "A lean coding agent that drives the subscriptions, CLIs and API keys you already have, and checks its own work.",
+  "type": "module",
+  "bin": { "onnie": "bin/onnie.js" },
+  "files": ["bin", "src", "bench", "integrations", "install-termux.sh", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "optionalDependencies": { "@anthropic-ai/sdk": "^1.24.0" },
+  "license": "MIT"
+}

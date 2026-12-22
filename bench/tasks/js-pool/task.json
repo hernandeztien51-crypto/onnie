@@ -1,0 +1,4 @@
+{
+  "prompt": "`src/pool.js` is flaky in production: results come back in the wrong order, one rejected task leaves the caller hanging, and more than `limit` tasks sometimes run at once. Fix it. On a rejection the returned promise must reject with that error and no further tasks may start. Also add support for an optional `signal` (AbortSignal): when it aborts, reject with `signal.reason` and start nothing more. Keep the existing API.",
+  "verify": "node --test hidden.test.js"
+}

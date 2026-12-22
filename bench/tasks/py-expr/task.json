@@ -1,0 +1,4 @@
+{
+  "prompt": "The calculator in `calc/` gives wrong answers for some expressions, such as `-2^2` (should be -4), `2^3^2` (should be 512), `10-4-3` (should be 3) and `2*-3`. Fix it. Bad input must raise `calc.CalcError`, including division by zero, unbalanced brackets, empty input and trailing junk.",
+  "verify": "python3 -m unittest -q hidden_test"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Implement `TTLCache` in `cache/ttl.py` so that it follows the docstring. `cache/service.py` already uses it.",
+  "verify": "python3 -m unittest -q hidden_test"
+}

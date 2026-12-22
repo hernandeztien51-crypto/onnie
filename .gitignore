@@ -1,0 +1,6 @@
+node_modules/
+*.tgz
+dist/
+android/work/
+*.keystore
+__pycache__/

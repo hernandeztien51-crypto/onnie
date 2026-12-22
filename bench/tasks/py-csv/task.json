@@ -1,0 +1,4 @@
+{
+  "prompt": "`minicsv.loads` breaks on real exports: quoted fields containing commas, doubled quotes or line breaks, and Windows line endings. Make it follow RFC 4180. Blank lines are skipped, a short row is padded with empty strings, and a row with too many fields or an unterminated quote raises `ValueError` whose message contains the line number where that row starts. Then make `dumps` quote only when needed so that `loads(dumps(rows)) == rows`.",
+  "verify": "python3 -m unittest -q hidden_test"
+}

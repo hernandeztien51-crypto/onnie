@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Onnie</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"></head>
+<body>
+<header><button id="project" class="pick"><span id="projectName">Projects</span><i></i></button><button id="menu" class="icon" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></header>
+<main id="log" aria-live="polite"></main>
+<footer id="bar">
+  <div id="tools"><button id="changes" class="quiet">Changes</button><button id="files" class="quiet">Files</button><button id="open" class="quiet">Open page</button><button id="new" class="quiet">New chat</button></div>
+  <form id="form"><textarea id="task" rows="1" placeholder="What should change?" aria-label="Task" autocapitalize="sentences"></textarea><button id="go" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+  <button id="model" class="quiet"></button>
+</footer>
+<div id="shade" hidden></div><section id="sheet" role="dialog" aria-modal="true" hidden></section>
+<script src="/app.js"></script></body></html>
